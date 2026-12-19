@@ -27,6 +27,7 @@ import { NumberTicker } from "./components/ui/number-ticker";
 import { Marquee } from "./components/ui/marquee";
 import { WordRotate } from "./components/ui/word-rotate";
 import { Spotlight } from "./components/ui/spotlight";
+import PortfolioChat from "./components/PortfolioChat";
 
 /* ── Intersection observer hook ── */
 function useInView(threshold = 0.12) {
@@ -841,6 +842,7 @@ export default function App() {
         </main>
         <Footer />
       </div>
+      <PortfolioChat />
       <style>{`
         .hidden-mobile { display: flex !important; }
         .show-mobile   { display: none  !important; }
