@@ -187,8 +187,9 @@ function Navbar({ active }) {
 /* ── Hero ── */
 function Hero() {
   const { scrollY } = useScroll();
-  const photoY = useTransform(scrollY, [0, 700], [0, 90]);
-  const textY = useTransform(scrollY, [0, 700], [0, -40]);
+  const isMobile = typeof window !== "undefined" && window.matchMedia("(max-width: 768px)").matches;
+  const photoY = useTransform(scrollY, [0, 700], [0, isMobile ? 0 : 90]);
+  const textY = useTransform(scrollY, [0, 700], [0, isMobile ? 0 : -40]);
   return (
     <section id="home" style={{ minHeight: "100svh", display: "flex", alignItems: "center", position: "relative", paddingTop: 80, overflow: "hidden" }}>
       <div className="grid-bg" style={{ position: "absolute", inset: 0, pointerEvents: "none" }} />
@@ -197,7 +198,7 @@ function Hero() {
       <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "45vw", height: "45vw", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(157,78,221,.10), transparent)", pointerEvents: "none" }} />
       <div style={{ position: "absolute", bottom: "-10%", right: "-5%", width: "50vw", height: "50vw", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(0,212,255,.09), transparent)", pointerEvents: "none" }} />
 
-      <div className="container" style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", gap: "clamp(40px,8vw,100px)", flexWrap: "wrap", padding: "60px 24px" }}>
+      <div className="container" style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", gap: "clamp(40px,8vw,100px)", flexWrap: "wrap", padding: "60px 24px 72px" }}>
         {/* Text side */}
         <Motion.div variants={heroContainer} initial="hidden" animate="show" style={{ flex: "1 1 340px", display: "flex", flexDirection: "column", gap: 24, y: textY }}>
           {/* Available badge */}
