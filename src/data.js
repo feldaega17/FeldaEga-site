@@ -285,6 +285,7 @@ export const resume = {
       desc: "Official online written-test platform for assistant candidate selection at the Electric Power Systems Analysis Laboratory (Institut Teknologi PLN). Handles exam delivery, auto-grading with Gemini, and an admin panel for question import and monitoring.",
       link: "https://selection-website-astl.vercel.app",
       repo: "https://github.com/feldaega17/selection-website-astl",
+      image: "/projects/astl.webp",
       period: "Dec 2026",
       highlights: [
         "Migrated a Google Apps Script app to Next.js 15 + TypeScript with a layered architecture (grading engine, service layer, Zod-validated API).",
