@@ -281,6 +281,21 @@ export const resume = {
       accent: "purple",
     },
     {
+      name: "ASTL Lab Selection System",
+      desc: "Official online written-test platform for assistant candidate selection at the Electric Power Systems Analysis Laboratory (Institut Teknologi PLN). Handles exam delivery, auto-grading with Gemini, and an admin panel for question import and monitoring.",
+      link: "https://selection-website-astl.vercel.app",
+      repo: "https://github.com/feldaega17/selection-website-astl",
+      period: "Dec 2026",
+      highlights: [
+        "Migrated a Google Apps Script app to Next.js 15 + TypeScript with a layered architecture (grading engine, service layer, Zod-validated API).",
+        "Auto-graded PG and essay answers with the Gemini API; parsed Word/PDF question banks including images; Excel/PDF/Word export.",
+        "Deployed at zero cost on Vercel Hobby + Neon PostgreSQL + Vercel Blob, designed for up to 50 concurrent participants.",
+      ],
+      tags: ["Next.js", "PostgreSQL", "Gemini API"],
+      icon: "quiz",
+      accent: "blue",
+    },
+    {
       name: "Task Manager Application",
       desc: "Full-stack app with NestJS + TypeORM backend and React frontend. Auth, task categorization, and integrated reminders.",
       link: "https://fp-frontend-two.vercel.app/",
@@ -335,7 +350,7 @@ export const resume = {
 };
 
 export const stats = [
-  { num: 5, suffix: "", label: "Live Projects", color: "var(--blue)" },
+  { num: 6, suffix: "", label: "Live Projects", color: "var(--blue)" },
   { num: 6, suffix: "", label: "Certifications", color: "var(--purple)" },
   { num: resume.experience.filter(e => e.type === "campus").length, suffix: "", label: "Org Roles", color: "var(--blue)" },
   { num: 7, suffix: "th", label: "ITS Semester", color: "var(--purple)" },
