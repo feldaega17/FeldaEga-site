@@ -18,7 +18,7 @@ const STARTER_PROMPTS = [
 ];
 
 function renderInline(text, keyPrefix) {
-  const tokenRe = /(\*\*[^*]+\*\*|\*[^*]+\*|https?:\/\/[^\s)]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
+  const tokenRe = /(\[[^\]]+\]\(https?:\/\/[^\s)]+\)|\*\*[^*]+\*\*|\*[^*]+\*|https?:\/\/[^\s)]+|[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,})/g;
   const parts = [];
   let lastIndex = 0;
   let match;
@@ -31,7 +31,29 @@ function renderInline(text, keyPrefix) {
     const token = match[0];
     const key = `${keyPrefix}-${idx++}`;
 
-    if (token.startsWith("**") && token.endsWith("**")) {
+    if (token.startsWith("[") && token.endsWith(")")) {
+      const mdLink = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      if (mdLink) {
+        parts.push(
+          <a
+            key={key}
+            href={mdLink[2]}
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              color: "var(--blue)",
+              textDecoration: "underline",
+              textUnderlineOffset: 3,
+              wordBreak: "break-word",
+            }}
+          >
+            {mdLink[1]}
+          </a>
+        );
+      } else {
+        parts.push(token);
+      }
+    } else if (token.startsWith("**") && token.endsWith("**")) {
       parts.push(
         <strong key={key} style={{ color: "var(--fg)", fontWeight: 600 }}>
           {token.slice(2, -2)}
