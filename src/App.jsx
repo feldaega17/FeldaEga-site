@@ -248,8 +248,8 @@ function Hero() {
           <div style={{ position: "relative", width: "clamp(200px,28vw,320px)", height: "clamp(200px,28vw,320px)" }}>
             <div className="pulse" style={{ position: "absolute", inset: "-18%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(157,78,221,.55) 40%, rgba(0,212,255,.4) 70%, transparent)", opacity: .55 }} />
             <img src={fotoFelda} alt="Felda Ega Fadhila"
-              style={{ position: "relative", zIndex: 1, width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", objectPosition: "top", border: "2px solid var(--border-2)", boxShadow: "0 0 48px rgba(0,212,255,.2)" }}
-              loading="eager" fetchPriority="high" width={375} height={666}
+              style={{ position: "relative", zIndex: 1, width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", objectPosition: "center", border: "2px solid var(--border-2)", boxShadow: "0 0 48px rgba(0,212,255,.2)" }}
+              loading="eager" fetchPriority="high" width={1024} height={1024}
             />
           </div>
         </Motion.div>
