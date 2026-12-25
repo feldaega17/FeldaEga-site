@@ -123,7 +123,7 @@ function Navbar({ active }) {
                 }}>
                   {isActive && (
                     <Motion.span layoutId="nav-pill" transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      style={{ position: "absolute", inset: 0, borderRadius: 999, background: "linear-gradient(135deg, rgba(157,78,221,.35), rgba(0,212,255,.25))", border: "1px solid var(--border-2)" }} />
+                      style={{ position: "absolute", inset: 0, borderRadius: 999, background: "linear-gradient(135deg, rgba(99,102,241,.28), rgba(56,189,248,.2))", border: "1px solid var(--border-2)" }} />
                   )}
                   <span style={{ position: "relative" }}>{n.label}</span>
                 </a>
@@ -196,8 +196,8 @@ function Hero() {
       <div className="grid-bg" style={{ position: "absolute", inset: 0, pointerEvents: "none" }} />
       <Spotlight fill="var(--purple)" />
       {/* Glow blobs */}
-      <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "45vw", height: "45vw", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(157,78,221,.10), transparent)", pointerEvents: "none" }} />
-      <div style={{ position: "absolute", bottom: "-10%", right: "-5%", width: "50vw", height: "50vw", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(0,212,255,.09), transparent)", pointerEvents: "none" }} />
+      <div style={{ position: "absolute", top: "-10%", left: "-5%", width: "45vw", height: "45vw", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(99,102,241,.10), transparent)", pointerEvents: "none" }} />
+      <div style={{ position: "absolute", bottom: "-10%", right: "-5%", width: "50vw", height: "50vw", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(56,189,248,.09), transparent)", pointerEvents: "none" }} />
 
       <div className="container" style={{ position: "relative", zIndex: 1, display: "flex", alignItems: "center", gap: "clamp(40px,8vw,100px)", flexWrap: "wrap", padding: "60px 24px 72px" }}>
         {/* Text side */}
@@ -246,9 +246,9 @@ function Hero() {
           transition={{ type: "spring", stiffness: 70, damping: 14, delay: 0.3 }}
           style={{ flex: "0 0 auto", display: "flex", justifyContent: "center", y: photoY }}>
           <div style={{ position: "relative", width: "clamp(200px,28vw,320px)", height: "clamp(200px,28vw,320px)" }}>
-            <div className="pulse" style={{ position: "absolute", inset: "-18%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(157,78,221,.55) 40%, rgba(0,212,255,.4) 70%, transparent)", opacity: .55 }} />
+            <div className="pulse" style={{ position: "absolute", inset: "-18%", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(99,102,241,.48) 40%, rgba(56,189,248,.34) 70%, transparent)", opacity: .52 }} />
             <img src={fotoFelda} alt="Felda Ega Fadhila"
-              style={{ position: "relative", zIndex: 1, width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", objectPosition: "center", border: "2px solid var(--border-2)", boxShadow: "0 0 48px rgba(0,212,255,.2)" }}
+              style={{ position: "relative", zIndex: 1, width: "100%", height: "100%", borderRadius: "50%", objectFit: "cover", objectPosition: "center", border: "2px solid var(--border-2)", boxShadow: "0 0 42px rgba(56,189,248,.18)" }}
               loading="eager" fetchPriority="high" width={1024} height={1024}
             />
           </div>
@@ -267,7 +267,7 @@ function Stats() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", gap: 12 }}>
           {stats.map((s, i) => (
             <div key={s.label} style={{ opacity: vis ? 1 : 0, transform: vis ? "none" : "translateY(16px)", transition: `opacity .5s ${i * .09}s ease, transform .5s ${i * .09}s ease` }}>
-            <SpotlightCard color={s.color === "var(--blue)" ? "0,212,255" : "157,78,221"} style={{ borderRadius: 22, padding: "24px 16px", textAlign: "center" }}>
+            <SpotlightCard color={s.color === "var(--blue)" ? "56,189,248" : "99,102,241"} style={{ borderRadius: 22, padding: "24px 16px", textAlign: "center" }}>
               <p style={{ fontFamily: "'Geist',sans-serif", fontWeight: 700, fontSize: "clamp(1.8rem,4vw,2.5rem)", color: s.color, letterSpacing: "-.03em", lineHeight: 1 }}>
                 <NumberTicker value={s.num} suffix={s.suffix} />
               </p>
@@ -298,7 +298,7 @@ function Overview() {
             const purple = i % 2 === 0;
             const c = purple ? "var(--purple)" : "var(--blue)";
             return (
-              <SpotlightCard key={f.title} color={purple ? "157,78,221" : "0,212,255"}
+              <SpotlightCard key={f.title} color={purple ? "99,102,241" : "56,189,248"}
                 style={{ borderRadius: 26, padding: 28, display: "flex", flexDirection: "column", gap: 14 }}>
                 <span className="mono" style={{ fontSize: 12, letterSpacing: ".14em", color: c }}>{String(i + 1).padStart(2, "0")}</span>
                 <h3 style={{ fontFamily: "'Geist','Inter',sans-serif", fontWeight: 700, fontSize: 18, letterSpacing: "-.02em", color: "var(--fg)", lineHeight: 1.25 }}>{f.title}</h3>
@@ -378,7 +378,7 @@ function Projects() {
                 style={{
                   padding: "8px 14px", borderRadius: 999, fontSize: 11, letterSpacing: ".06em", cursor: "pointer",
                   color: active ? "var(--fg)" : "var(--muted)",
-                  background: active ? "linear-gradient(135deg, rgba(157,78,221,.35), rgba(0,212,255,.25))" : "transparent",
+                  background: active ? "linear-gradient(135deg, rgba(99,102,241,.28), rgba(56,189,248,.2))" : "transparent",
                   border: `1px solid ${active ? "var(--border-2)" : "var(--border)"}`, transition: "color .2s, background .2s",
                 }}>
                 {t.name}
@@ -389,7 +389,7 @@ function Projects() {
 
         <AnimatePresence mode="wait" initial={false}>
           <Motion.div key={idx} initial={{ opacity: 0, x: dir * 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: dir * -40 }} transition={{ duration: 0.25 }}>
-            <SpotlightCard as="article" color={blue ? "0,212,255" : "157,78,221"}
+            <SpotlightCard as="article" color={blue ? "56,189,248" : "99,102,241"}
               style={{ borderRadius: 26, padding: "clamp(20px,4vw,36px)", display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))", gap: 32, alignItems: "center" }}>
               <ProjectVisual p={p} c={c} />
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -444,7 +444,7 @@ function Practice() {
             const purple = di % 2 === 0;
             const c = purple ? "var(--purple)" : "var(--blue)";
             return (
-              <SpotlightCard key={d.title} color={purple ? "157,78,221" : "0,212,255"}
+              <SpotlightCard key={d.title} color={purple ? "99,102,241" : "56,189,248"}
                 style={{ borderRadius: 26, padding: 28, display: "flex", flexDirection: "column", gap: 16 }}>
                 <div>
                   <p className="mono" style={{ fontSize: 11, letterSpacing: ".1em", textTransform: "uppercase", color: c }}>{d.org}</p>
@@ -458,7 +458,7 @@ function Practice() {
                         <div className="mono" style={{
                           width: "100%", textAlign: "center", padding: "9px 12px", borderRadius: 12, fontSize: 11.5, lineHeight: 1.4,
                           color: mine ? "var(--fg)" : "var(--text-2)",
-                          background: mine ? "linear-gradient(135deg, rgba(157,78,221,.28), rgba(0,212,255,.2))" : "var(--card)",
+                          background: mine ? "linear-gradient(135deg, rgba(99,102,241,.24), rgba(56,189,248,.18))" : "var(--card)",
                           border: `1px solid ${mine ? "var(--border-2)" : "var(--border)"}`,
                         }}>
                           {s}
@@ -518,7 +518,7 @@ function Experience() {
                     style={{
                       padding: "8px 16px", borderRadius: 999, fontSize: 11, letterSpacing: ".06em", cursor: "pointer",
                       color: active ? "var(--fg)" : "var(--muted)",
-                      background: active ? "linear-gradient(135deg, rgba(157,78,221,.35), rgba(0,212,255,.25))" : "transparent",
+                      background: active ? "linear-gradient(135deg, rgba(99,102,241,.28), rgba(56,189,248,.2))" : "transparent",
                       border: `1px solid ${active ? "var(--border-2)" : "var(--border)"}`, transition: "color .2s, background .2s",
                     }}>
                     {label} <span style={{ opacity: .6 }}>({count})</span>
@@ -541,7 +541,7 @@ function Experience() {
                         <span className="material-symbols-outlined" style={{ fontSize: 18, color: c }}>{e.icon}</span>
                       )}
                     </div>
-                    <SpotlightCard color={i % 2 === 0 ? "157,78,221" : "0,212,255"} style={{ flex: 1, borderRadius: 18, padding: "14px 18px" }}>
+                    <SpotlightCard color={i % 2 === 0 ? "99,102,241" : "56,189,248"} style={{ flex: 1, borderRadius: 18, padding: "14px 18px" }}>
                       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 8, flexWrap: "wrap" }}>
                         <p style={{ fontWeight: 600, fontSize: 14, color: "var(--fg)", letterSpacing: "-.01em" }}>{e.role}</p>
                         <span className="mono" style={{ fontSize: 11, color: c, whiteSpace: "nowrap" }}>{e.period}</span>
@@ -585,7 +585,7 @@ function Experience() {
 
               <p style={{ fontWeight: 600, fontSize: 14, color: "var(--fg)", marginBottom: 12, letterSpacing: "-.01em" }}>Code Philosophy</p>
               <div className="glass" style={{ borderRadius: 14, padding: "16px 16px 16px 20px", position: "relative", overflow: "hidden" }}>
-                <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, background: "linear-gradient(to bottom, #9D4EDD, #00D4FF)", borderRadius: "3px 0 0 3px" }} />
+                <div style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 3, background: "linear-gradient(to bottom, var(--purple), var(--blue))", borderRadius: "3px 0 0 3px" }} />
                 <pre className="mono" style={{ fontSize: 12, lineHeight: 1.8, color: "var(--text-2)", whiteSpace: "pre-wrap" }}>
                   <span style={{ color: "var(--purple)" }}>fn</span>{" "}
                   <span style={{ color: "var(--blue)" }}>build_solution</span>{"() {\n"}
@@ -633,7 +633,7 @@ function Honors() {
             const purple = i % 2 === 0;
             const c = purple ? "var(--purple)" : "var(--blue)";
             return (
-              <SpotlightCard key={h.title} as="article" color={purple ? "157,78,221" : "0,212,255"}
+              <SpotlightCard key={h.title} as="article" color={purple ? "99,102,241" : "56,189,248"}
                 style={{ borderRadius: 26, padding: 28, display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
                   <div style={{ width: 40, height: 40, borderRadius: 14, background: `color-mix(in srgb, ${c} 12%, transparent)`, display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -722,7 +722,7 @@ function Contact() {
       <div className="container">
         <div className="glass" style={{ borderRadius: 24, padding: "clamp(40px,8vw,80px)", textAlign: "center", position: "relative", overflow: "hidden" }}>
           <div className="grid-bg" style={{ position: "absolute", inset: 0, pointerEvents: "none", opacity: .6 }} />
-          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "60%", height: "60%", borderRadius: "50%", background: "radial-gradient(circle, rgba(157,78,221,.12), transparent 70%)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: "60%", height: "60%", borderRadius: "50%", background: "radial-gradient(circle, rgba(99,102,241,.12), transparent 70%)", pointerEvents: "none" }} />
           <div style={{ position: "relative", zIndex: 1 }}>
             <span className="section-label" style={{ color: "var(--purple)" }}>// get in touch</span>
             <h2 style={{ fontFamily: "'Geist','Inter',sans-serif", fontWeight: 700, fontSize: "clamp(2rem,5vw,3.5rem)", letterSpacing: "-.04em", lineHeight: 1.1, color: "var(--fg)", marginBottom: 16 }}>

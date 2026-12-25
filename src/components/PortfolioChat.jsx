@@ -308,12 +308,12 @@ export default function PortfolioChat() {
                     width: 34,
                     height: 34,
                     borderRadius: 11,
-                    background: "linear-gradient(135deg, var(--purple), var(--blue))",
+                    background: "linear-gradient(135deg, var(--btn-start), var(--btn-end))",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     flexShrink: 0,
-                    boxShadow: "0 4px 14px -2px rgba(157,78,221,.5)",
+                    boxShadow: "0 4px 14px -2px rgba(79,70,229,.45)",
                   }}
                 >
                   <span

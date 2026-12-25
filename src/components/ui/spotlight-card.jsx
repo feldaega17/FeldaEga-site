@@ -2,7 +2,7 @@
 import { useRef } from "react";
 import { cn } from "../../lib/utils";
 
-export function SpotlightCard({ as = "div", className, children, color = "157,78,221", style, ...props }) {
+export function SpotlightCard({ as = "div", className, children, color = "99,102,241", style, ...props }) {
   const Tag = as;
   const ref = useRef(null);
   const onMove = (e) => {

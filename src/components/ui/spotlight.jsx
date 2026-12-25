@@ -1,5 +1,5 @@
 // Hero spotlight beam (21st.dev / Aceternity "Spotlight" pattern)
-export function Spotlight({ fill = "#9D4EDD", style }) {
+export function Spotlight({ fill = "#6366F1", style }) {
   return (
     <svg className="spotlight-beam" viewBox="0 0 3787 2842" fill="none" aria-hidden="true" style={style}>
       <g filter="url(#spot-blur)">
